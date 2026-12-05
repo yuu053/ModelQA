@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>ModelQA2.2 使い方ガイド</title>
+  <title>ModelQA2.6 使い方ガイド</title>
   <style>
     :root {
       color-scheme: dark;
@@ -266,11 +266,11 @@
   <main class="wrap" id="main">
     <header>
       <span class="badge">開発検証中・未署名Portable</span>
-      <h1>ModelQA2.2</h1>
+      <h1>ModelQA2.6</h1>
       <p class="lead">オフラインで使える Windows 向け3Dモデル検証ツールです。FBX / glTF / GLBを開き、見た目や材質、UV、Animation、品質Issueをひとつの画面で確認できます。</p>
       <p>まずはモデルを開いて眺めるだけでも大丈夫です。必要になったところから、マテリアル編集やレポート出力へ進めます。</p>
       <ul class="meta" aria-label="製品情報">
-        <li><strong>Version</strong> 2.2.0</li>
+        <li><strong>Version</strong> 2.6.0</li>
         <li><strong>形式</strong> Windows 10 / 11 x64 Portable</li>
         <li><strong>動作</strong> オフライン</li>
       </ul>
@@ -290,7 +290,7 @@
         <article class="card">
           <span class="step-number" aria-hidden="true">2</span>
           <h3>ModelQAを起動</h3>
-          <p><code>ModelQA.exe</code> をダブルクリックします。<code>ModelQA.pak</code> は同じ場所に置いたままにしてください。</p>
+          <p><code>ModelQA.exe</code> をダブルクリックします。</p>
         </article>
         <article class="card">
           <span class="step-number" aria-hidden="true">3</span>
@@ -308,18 +308,10 @@
       <div class="grid">
         <article class="card">
           <h3><code>ModelQA.exe</code></h3>
-          <p>起動するアプリ本体です。</p>
-        </article>
-        <article class="card">
-          <h3><code>ModelQA.pak</code></h3>
-          <p>Shader、HDRI、検証ルール、ライセンス通知などを収めたフォルダーです。</p>
-        </article>
-        <article class="card">
-          <h3><code>README.html</code></h3>
-          <p>いま読んでいる使い方ガイドです。ブラウザーでいつでも開けます。</p>
+          <p>シェーダー、設定、使い方ガイド、検証ツールを内蔵しています。</p>
         </article>
       </div>
-      <p>この3項目は同じフォルダーで使います。<code>ModelQA.pak</code> の名前を変えたり、中身だけを移動したりしないでください。</p>
+      <p>ModelQA.exe を任意のフォルダーに置いて起動できます。検証ツールは最初に使ったときにユーザーのローカルデータ領域へ展開されます。</p>
     </section>
 
     <section aria-labelledby="environment">
@@ -358,12 +350,13 @@
           <tr><td data-label="ワークスペース"><strong>モデル</strong></td><td data-label="向いている作業">全体の形、Mesh、法線、Skin、基本情報をひと通り確認します。</td></tr>
           <tr><td data-label="ワークスペース"><strong>マテリアル</strong></td><td data-label="向いている作業">PBRテクスチャや係数を編集し、3D表示ですぐ確認します。</td></tr>
           <tr><td data-label="ワークスペース"><strong>UV</strong></td><td data-label="向いている作業">UV0 / UV1の配置、重なり、範囲外を確認します。</td></tr>
-          <tr><td data-label="ワークスペース"><strong>アニメーション</strong></td><td data-label="向いている作業">ボーンを自動表示します。右側でクリップと対象を探し、下のタイムラインで再生・停止・時間移動を操作します。</td></tr>
+          <tr><td data-label="ワークスペース"><strong>アニメーション</strong></td><td data-label="向いている作業">「基本動作を自動作成...」から、人型モデルに移動・待機・ジャンプ・魔法・剣・弓のクリップを追加します。タイムラインでキーを編集し、「ファイル」→「別名保存」で glTF / GLB に保存できます。</td></tr>
           <tr><td data-label="ワークスペース"><strong>Issue QA</strong></td><td data-label="向いている作業">検出されたIssueを重要度別に追い、該当箇所へ移動します。</td></tr>
+          <tr><td data-label="ワークスペース"><strong>環境</strong></td><td data-label="向いている作業">背景、照明、表示品質を調整します。</td></tr>
           <tr><td data-label="ワークスペース"><strong>カスタム</strong></td><td data-label="向いている作業">保存したパネル構成を固定レイアウトとして使います。</td></tr>
         </tbody>
       </table>
-      <p>組み込みワークスペースは <kbd>Ctrl+1</kbd> ～ <kbd>Ctrl+5</kbd>、保存済みのカスタムは <kbd>Ctrl+0</kbd> で切り替えられます。配置に迷ったら <kbd>Ctrl+Shift+L</kbd> で現在のレイアウトを初期位置へ戻せます。</p>
+      <p>組み込みワークスペースは <kbd>Ctrl+1</kbd> ～ <kbd>Ctrl+6</kbd>、保存済みのカスタムは <kbd>Ctrl+0</kbd> で切り替えられます。配置に迷ったら <kbd>Ctrl+Shift+L</kbd> で現在のレイアウトを初期位置へ戻せます。</p>
       <p>標準・カスタムを含む全ワークスペースで、パネルの位置とサイズを所定の配置に固定します。アプリのウィンドウサイズに合わせてパネルを再配置します。</p>
       <p>上部の「ワールド設定」で、背景・照明・反射・PBR品質をまとめて調整できます。タイトルバーをドラッグして移動し、外側をクリックすると閉じます。「ファイルを開く」を右クリックすると最近使ったファイルが表示されます。カスタムレイアウトは「表示」から保存できます。</p>
     </section>
@@ -403,7 +396,7 @@
       <p>編集は非破壊です。<strong>Undo / Redo</strong> で戻したり進めたりでき、プレビューは変更箇所だけを反映します。</p>
       <p>各PBRマップの表示は「ワールド設定 → PBR品質」で個別に切り替えられます。ノーマル用の接線がないモデルでは、UVから表示用の基底を求めます。UVが退化している場所では元の法線を使います。</p>
       <p>モデル本体が左右の鏡写しになる場合は「環境 → 表示 → モデルの左右反転補正」で比較できます。FBXの変換履歴に合わせて読み込み時に自動設定します。画像だけの上下反転は「ワールド設定 → PBR品質 → テクスチャV反転」です。</p>
-      <p>HDRI背景を表示すると朝・昼または夜の環境が反射に映ります。黒背景では表示中のグリッドが映り、HDRIの拡散照明を使います。</p>
+      <p>ワールド設定で背景色と照明を調整できます。黒背景では表示中のグリッドが反射に映ります。</p>
       <p>Workerや縮小Proxyを使う場合も座標変換履歴を保持します。旧形式の内部キャッシュは自動で作り直します。</p>
     </section>
 
@@ -419,7 +412,9 @@
           <p>右側の一覧を名前で検索してクリップを選びます。ダブルクリックで再生でき、再生・停止・フレーム送りは下のタイムラインにまとまっています。</p>
           <p>ノード・ボーン名で対象を検索して選ぶと、表示するトラックを絞れます。再生は選択中のクリップ全体に適用されます。</p>
           <p>目盛りのクリック・ドラッグで時間を移動し、<kbd>Ctrl</kbd>＋ホイールで拡大、<kbd>Shift</kbd>＋ホイールで横移動できます。キーは選択後にドラッグして時刻を変更します。</p>
-          <p>速度・編集用FPS・全時間表示・JSON出力は「再生設定」、キー編集やスキン補正は右側の折りたたみ項目にあります。キー編集はプレビューとアニメーションJSON出力で確認してください。</p>
+          <p>「同じキャラクターのクリップを追加...」で同じ骨格の FBX / glTF / GLB を複数選択すると、現在のモデルで各モーションを再生できます。Mixamo のスキンなし FBX も選べます。対応先を特定できなかったファイルには理由が表示されます。</p>
+          <p>ボーンに小物を付けるには、対象を選んで「モデル確認」→「アクセサリー / 追加モデル」→「選択ノードに装着...」を開きます。装着した小物は再生中もボーンに追従します。</p>
+          <p>速度・編集用FPS・JSON出力は「再生設定」にあります。右側で作成・編集したキーを含めて書き出すには、シーンの「別名保存」を使います。</p>
         </article>
         <article class="card">
           <h3>Issue QA</h3>
@@ -430,16 +425,16 @@
 
     <section aria-labelledby="saving">
       <h2 id="saving">保存・書き出し・復元</h2>
-      <p>ModelQAには、名前編集を保存する通常のショートカットと、マテリアル編集を書き出す専用ボタンがあります。似ていますが、保存する内容とバックアップの扱いが違います。</p>
+      <p>ノード変換、アクセサリー、クリップ、材質を編集した場合は <kbd>Ctrl+Shift+S</kbd> または「ファイル」→「別名保存」で、編集結果をまとめて glTF / GLB に保存できます。クリップを一つのファイルにまとめるときは「モデル出力設定」の「クリップ別ファイル」を解除してください。</p>
       <div class="grid two">
         <article class="card">
-          <h3>Node / Bone / Animation名を保存</h3>
-          <p><strong>Ctrl+S / Ctrl+Shift+S はNode / Bone / Animation名の保存です。</strong> <kbd>Ctrl+S</kbd> は現在のglTF / GLBへ名前を上書きします。<strong>通常のCtrl+Sではバックアップを作りません。</strong></p>
-          <p>FBXで <kbd>Ctrl+S</kbd> を使った場合は、原本を変更せず <code>.modelqa.names.json</code> へ名前設定を保存します。<kbd>Ctrl+Shift+S</kbd> は名前を反映したモデルの別名保存で、<strong>FBXからの通常の別名保存はGLBだけです。</strong></p>
+          <h3>名前だけを編集した場合</h3>
+          <p>Node / Bone / Animation名だけを編集した glTF / GLB は、<kbd>Ctrl+S</kbd> で元ファイルに名前を保存します。この場合、<strong>通常のCtrl+Sではバックアップを作りません。</strong></p>
+          <p>FBX の名前編集は <kbd>Ctrl+S</kbd> で <code>.modelqa.names.json</code> に保存できます。名前だけの <kbd>Ctrl+Shift+S</kbd> では、<strong>FBXからの通常の別名保存はGLBだけです。</strong> シーン編集の上書きでは glTF / GLB に確認後バックアップを作り、FBX は別名保存へ進みます。</p>
         </article>
         <article class="card">
           <h3>編集したマテリアルを書き出す</h3>
-          <p><strong>マテリアル画面の専用ボタン</strong>「GLB/glTFへ別名エクスポート...」は、Textureや係数を含む編集済みマテリアルをglTF / GLBへ書き出します。これは <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd> とは別の操作です。</p>
+          <p><strong>マテリアル画面の専用ボタン</strong>「GLB/glTFへ別名エクスポート...」は、Textureや係数を含む編集済みマテリアルをglTF / GLBへ書き出します。アニメーションや装着物も一緒に残す場合は、シーンの「別名保存」を使います。</p>
           <p>「元のglTF/GLBへ上書き」は、確認後に一時出力を検証してから元ファイルを置き換え、<strong>マテリアル上書きではバックアップを作ります。</strong> FBXへは上書きできないため、専用の別名エクスポートを使ってください。</p>
         </article>
       </div>
@@ -466,9 +461,9 @@
           <tr><td data-label="キー"><kbd>Ctrl+O</kbd></td><td data-label="操作">モデルを開く</td></tr>
           <tr><td data-label="キー"><kbd>Ctrl+R</kbd></td><td data-label="操作">レポートを出力</td></tr>
           <tr><td data-label="キー"><kbd>Ctrl+Shift+L</kbd></td><td data-label="操作">レイアウトを初期位置へ戻す</td></tr>
-          <tr><td data-label="キー"><kbd>Ctrl+S</kbd></td><td data-label="操作">Node / Bone / Animation名を上書き保存（通常はバックアップなし。FBXはsidecarへ保存）</td></tr>
-          <tr><td data-label="キー"><kbd>Ctrl+Shift+S</kbd></td><td data-label="操作">Node / Bone / Animation名を別名保存（FBXからはGLB）</td></tr>
-          <tr><td data-label="キー"><kbd>Ctrl+1</kbd> ～ <kbd>Ctrl+5</kbd></td><td data-label="操作">組み込みワークスペースを切り替える</td></tr>
+          <tr><td data-label="キー"><kbd>Ctrl+S</kbd></td><td data-label="操作">編集したシーンを保存。名前編集のみのFBXはsidecarへ保存</td></tr>
+          <tr><td data-label="キー"><kbd>Ctrl+Shift+S</kbd></td><td data-label="操作">編集内容を含むモデルを別名保存</td></tr>
+          <tr><td data-label="キー"><kbd>Ctrl+1</kbd> ～ <kbd>Ctrl+6</kbd></td><td data-label="操作">組み込みワークスペースを切り替える</td></tr>
           <tr><td data-label="キー"><kbd>Ctrl+0</kbd></td><td data-label="操作">保存済みのカスタムへ切り替える</td></tr>
           <tr><td data-label="キー"><kbd>Space</kbd></td><td data-label="操作">単一ビューと4ビューを切り替える（ビューポート上）</td></tr>
           <tr><td data-label="キー"><kbd>Shift+Space</kbd></td><td data-label="操作">アニメーションを再生・停止する（ビューポート上）</td></tr>
@@ -488,8 +483,8 @@
     <section aria-labelledby="troubleshooting">
       <h2 id="troubleshooting">よくある問題</h2>
       <details>
-        <summary>起動しない、またはModelQA.pakが見つからない</summary>
-        <div><p>ZIPをすべて展開し、<code>ModelQA.exe</code> と <code>ModelQA.pak</code> が同じフォルダーにあるか確認してください。ファイルをひとつずつ別の場所へ移さないでください。</p></div>
+        <summary>起動しない</summary>
+        <div><p>ZIPを展開し、Windows x64 環境で ModelQA.exe を起動してください。</p></div>
       </details>
       <details>
         <summary>Windowsから未署名の警告が出る</summary>
@@ -509,7 +504,7 @@
       </details>
       <details>
         <summary>保存できない</summary>
-        <div><p>読み込み中でないか、出力先へ書き込めるかを確認してください。Node / Bone / Animation名を別名で残す場合、<strong>FBXの通常の別名保存はGLBです。</strong> 編集したマテリアルを残す場合は <kbd>Ctrl+Shift+S</kbd> ではなく、<strong>マテリアル画面の専用ボタンからglTF / GLBへエクスポートしてください。</strong></p></div>
+        <div><p>読み込みの完了と、出力先への書き込み権限を確認してください。クリップや装着物を含めるときはシーンの「別名保存」、材質だけを書き出すときはマテリアル画面の専用ボタンを使います。保存できない設定の組み合わせはエクスポート結果に表示されます。</p></div>
       </details>
     </section>
 
@@ -526,7 +521,7 @@
 
     <section aria-labelledby="licenses">
       <h2 id="licenses">ライセンスとSBOM</h2>
-      <p>第三者ライブラリの通知、依存関係の来歴、CycloneDX SBOMは <code>ModelQA.pak/legal/</code> に収録しています。</p>
+      <p>第三者ライブラリの通知、依存関係の来歴、CycloneDX SBOMは「ヘルプ」→「製品情報・ライセンス」で閲覧・保存できます。</p>
       <ul>
         <li><code>THIRD_PARTY_NOTICES.md</code> — 第三者ソフトウェアとライセンス通知</li>
         <li><code>dependency_provenance.json</code> — 依存関係の取得元と来歴</li>
@@ -535,14 +530,26 @@
     </section>
 
     <section aria-labelledby="changes">
-      <h2 id="changes">Ver.2.2.0の変更点</h2>
+      <h2 id="changes">Ver.2.6.0の変更点</h2>
+      <p>2.6.0 から ModelQA.exe 単体で起動できます。HDRI 環境を廃止しました。</p>
+      <p>2.5.0 では、もも上げで高く上がった膝の反対側の手が前に出ます。剣の横斬りと振り下ろしには独立した腰の回転キーを設けました。魔法は片手で弾く初級（0.78秒）、両手で集めて放つ中級（1.85秒）、両腕を頭上に掲げてから大きく展開する大規模（3.60秒）を選べます。秒数は標準テンポです。</p>
+      <p>2.4.3 では剣の横斬りに足を運んで戻す動き、振り下ろしに腰の沈み込みと戻りを加えました。剣・弓とも、構えを含めて腰・胸・肩が連動します。既存クリップと比較するには同じ動作を再生成してください。</p>
+      <p>2.4.2 では剣と弓を持つ手首・親指・四指の姿勢を更新しました。射撃では右手が弦へ近づき、指を閉じてから離します。左手の装備に変形用の TRS ジョイント ModelQA_BowStringCenter が1つある場合、射撃クリップには弦中央の移動も記録します。エディターで弓を新たに装着した場合は、別名保存した GLB を開き直してから射撃を生成すると、弦のジョイントも対象になります。</p>
+      <p>待機中の膝と呼吸、移動時の踏み替え、構え中の姿勢、胴体から腕へ動きが伝わるタイミングを修正しました。更新した動作は「アニメーション」→「基本動作を自動作成...」で新規作成して比較できます。24種類から選べ、攻撃は1回、ガードと結界はループで再生します。</p>
       <ul>
-        <li>ボーンの移動・回転・拡縮をドラッグ中からメッシュに反映し、選択・カメラ・スナップ・Undo / Redo のショートカットを追加しました。</li>
-        <li>ボーンのない Y 上向きの T ポーズ人型に、ボーンとスキンウェイトを自動生成できます。</li>
-        <li>対応する人型リグの手首・肘・足首・膝を <kbd>W</kbd> で動かすと、腕や脚が追従します。腰を下げると足を支点に膝が曲がります。クリップを選んだ状態で操作すると現在のフレームにキーが入ります。</li>
-        <li>同じモデルのクリップを2画面で比較できます。アニメーション画面のタイムラインを全幅に広げ、クリップやキーの作成・編集に対応しました。</li>
-        <li>GGX ベースの PBR とスキニング時の法線変換を改善しました。</li>
-        <li>アクセサリーの複製・取り付け先の変更を追加し、既存の出力先を選んだ場合のバックアップ付き保存を修正しました。</li>
+        <li>移動・足踏みとジャンプ：歩き、走り、後ろ歩き、しゃがみ歩き、もも上げ足踏み、左右の横歩き、ジャンプ。</li>
+        <li>待機・姿勢：呼吸、左右の体重移動、しゃがむ、立つ、スクワット、お辞儀、かかと上げ。</li>
+        <li>魔法：初級魔法、中級魔法、大規模魔法、結界を維持。剣：横斬り、振り下ろし、ガード。弓：射撃、ガード。</li>
+      </ul>
+      <p>腰と両脚に加え、剣と片手魔法には右腕、弓・両手魔法・結界には両腕の上腕・前腕・手が必要です。手持ちの剣は右手、弓は左手に装着します。魔法エフェクトや飛ぶ矢はゲーム側で追加してください。</p>
+      <p>AI の JSON の例は <code>{"motion":"bowShot","tempo":1.1}</code> です。「基本動作を自動作成...」の貼り付け操作か、引数 <code>--motion-mcp</code> で登録した ModelQA.exe の <code>create_basic_motion</code> から追加できます。</p>
+      <h3>2.3 で追加されたエディター操作</h3>
+      <ul>
+        <li>全ワークスペースの「ファイル」から、最近使ったモデルを開く、上書き保存、別名保存を選べます。編集中はメニューに「未保存の変更」が表示されます。</li>
+        <li>「モデル確認」の階層でノード・ボーン名の一部を入力すると、閉じた枝の中も検索できます。結果を選んで F でフォーカスし、「解除」で元のツリーに戻れます。</li>
+        <li>Issue を選ぶと原因と修正ヒントが先に表示されます。識別コードや対象番号は「診断データ」で確認できます。幅の狭いパネルでは検索欄を全幅で表示します。</li>
+        <li>Issue の前後移動に一覧が追従します。N で次、Shift+N で前の問題を確認でき、「絞り込み中」から検索と重要度をまとめてリセットできます。</li>
+        <li>Ctrl+1 ～ 6 でモデル確認、マテリアル、UV、アニメーション、Issue QA、環境に切り替えられます。</li>
       </ul>
     </section>
 
@@ -550,7 +557,7 @@
       <h2 id="support">問い合わせる前に</h2>
       <p>困ったときは、まず「よくある問題」を確認してください。解決しない場合は、次の情報をそろえて配布元のサポート窓口へ連絡すると状況を追いやすくなります。</p>
       <ul>
-        <li>ModelQAのバージョン <strong>2.2.0</strong> と資格ラベル <strong>開発検証中・未署名Portable</strong></li>
+        <li>ModelQAのバージョン <strong>2.6.0</strong> と資格ラベル <strong>開発検証中・未署名Portable</strong></li>
         <li>Windowsのバージョン、GPU名、メモリ容量</li>
         <li>行った操作、表示されたメッセージ、再現手順</li>
         <li>Issue一覧または出力したレポート</li>
@@ -558,7 +565,7 @@
       <p>モデル原本は、依頼された場合だけ共有してください。機密情報、個人情報、不要なTextureやログは送らないでください。</p>
     </section>
 
-    <footer>ModelQA 2.2.0 · 開発検証中・未署名Portable · 単一HTML / JavaScriptなし / 外部assetなし</footer>
+    <footer>ModelQA 2.6.0 · 開発検証中・未署名Portable · 単一HTML / JavaScriptなし / 外部assetなし</footer>
   </main>
 </body>
 </html>
