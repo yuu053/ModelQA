@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>ModelQA2.6 使い方ガイド</title>
+  <title>ModelQA3.0 使い方ガイド</title>
   <style>
     :root {
       color-scheme: dark;
@@ -266,11 +266,11 @@
   <main class="wrap" id="main">
     <header>
       <span class="badge">開発検証中・未署名Portable</span>
-      <h1>ModelQA2.6</h1>
+      <h1>ModelQA3.0</h1>
       <p class="lead">オフラインで使える Windows 向け3Dモデル検証ツールです。FBX / glTF / GLBを開き、見た目や材質、UV、Animation、品質Issueをひとつの画面で確認できます。</p>
       <p>まずはモデルを開いて眺めるだけでも大丈夫です。必要になったところから、マテリアル編集やレポート出力へ進めます。</p>
       <ul class="meta" aria-label="製品情報">
-        <li><strong>Version</strong> 2.6.0</li>
+        <li><strong>Version</strong> 3.0.0</li>
         <li><strong>形式</strong> Windows 10 / 11 x64 Portable</li>
         <li><strong>動作</strong> オフライン</li>
       </ul>
@@ -278,6 +278,15 @@
         <p><strong>製品名と検証状態は別です。</strong> 上記の資格ラベルと、対象ビルドの検証記録を確認してください。開発検証中のビルドを、技術合格・公開配布合格として扱わないでください。</p>
       </div>
     </header>
+
+    <section aria-labelledby="asset-review">
+      <h2 id="asset-review">モデルの品質と書き出し結果を見比べる</h2>
+      <p>「検証」→「品質と出力結果」で、読み込み時の検査結果と、保存したファイルの再検査を確認できます。必須の検査が終わらないときは「判定保留」です。Ctrl+R のレポートには読み込み時の状態を記録します。</p>
+      <p>「修正と最適化」を開くと、法線・ウェイトの正規化、縮退三角形の除去、静的メッシュの LOD 生成を試算できます。チェックを入れて件数を確認し、別名保存します。LOD は元モデルと異なる GLB に保存します。</p>
+      <p>「フォルダーを追加」で選んだフォルダー直下を順に検査します。ファイル名を押すと現在の内容を開きます。「集計を保存」でレポートフォルダーの ModelQA-reviews.txt を更新します。</p>
+      <p>「ファイル」→「作業用コピーを保存」で .mqproject.glb を作成し、通常の「開く」で再開できます。装着物はシーンに統合され、履歴と空のクリップは残りません。元の編集状態は未保存のまま維持されます。</p>
+      <p>Ctrl+Z と Ctrl+Y はシーン・材質・クリップの操作順に戻します。「編集」から画面別の操作に戻せます。ビューポート上部の「通常表示」で法線や UV を切り替え、アニメーション画面の「動きの検査・ループ差」で軌跡を調べられます。</p>
+    </section>
 
     <section aria-labelledby="quick-start">
       <h2 id="quick-start">まずは3ステップ</h2>
@@ -530,7 +539,8 @@
     </section>
 
     <section aria-labelledby="changes">
-      <h2 id="changes">Ver.2.6.0の変更点</h2>
+      <h2 id="changes">Ver.3.0.0の変更点</h2>
+      <p>品質検査と修正、作業用コピー、複数ファイルの検査、見た目を優先するポリゴン削減を追加しました。</p>
       <p>2.6.0 から ModelQA.exe 単体で起動できます。HDRI 環境を廃止しました。</p>
       <p>2.5.0 では、もも上げで高く上がった膝の反対側の手が前に出ます。剣の横斬りと振り下ろしには独立した腰の回転キーを設けました。魔法は片手で弾く初級（0.78秒）、両手で集めて放つ中級（1.85秒）、両腕を頭上に掲げてから大きく展開する大規模（3.60秒）を選べます。秒数は標準テンポです。</p>
       <p>2.4.3 では剣の横斬りに足を運んで戻す動き、振り下ろしに腰の沈み込みと戻りを加えました。剣・弓とも、構えを含めて腰・胸・肩が連動します。既存クリップと比較するには同じ動作を再生成してください。</p>
@@ -557,7 +567,7 @@
       <h2 id="support">問い合わせる前に</h2>
       <p>困ったときは、まず「よくある問題」を確認してください。解決しない場合は、次の情報をそろえて配布元のサポート窓口へ連絡すると状況を追いやすくなります。</p>
       <ul>
-        <li>ModelQAのバージョン <strong>2.6.0</strong> と資格ラベル <strong>開発検証中・未署名Portable</strong></li>
+        <li>ModelQAのバージョン <strong>3.0.0</strong> と資格ラベル <strong>開発検証中・未署名Portable</strong></li>
         <li>Windowsのバージョン、GPU名、メモリ容量</li>
         <li>行った操作、表示されたメッセージ、再現手順</li>
         <li>Issue一覧または出力したレポート</li>
@@ -565,7 +575,7 @@
       <p>モデル原本は、依頼された場合だけ共有してください。機密情報、個人情報、不要なTextureやログは送らないでください。</p>
     </section>
 
-    <footer>ModelQA 2.6.0 · 開発検証中・未署名Portable · 単一HTML / JavaScriptなし / 外部assetなし</footer>
+    <footer>ModelQA 3.0.0 · 開発検証中・未署名Portable · 単一HTML / JavaScriptなし / 外部assetなし</footer>
   </main>
 </body>
 </html>
